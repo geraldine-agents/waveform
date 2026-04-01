@@ -1,6 +1,5 @@
 {
   "rewrites": [
-    { "source": "/api/track", "destination": "/api/track" },
     { "source": "/", "destination": "/api/index" }
   ]
 }

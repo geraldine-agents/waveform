@@ -3,6 +3,7 @@ import json
 import urllib.request
 import urllib.parse
 import os
+import sys
 
 BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "8762173617:AAGEANSdYdq0vWYUkOB1WcSV-HX-bhcRhRE")
 CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "996258526")
@@ -60,8 +61,9 @@ class handler(BaseHTTPRequestHandler):
 
         try:
             send_telegram(msg)
-        except Exception:
-            pass
+            print("Telegram sent OK", flush=True)
+        except Exception as e:
+            print(f"Telegram error: {e}", file=sys.stderr, flush=True)
 
         self.send_response(200)
         self.send_header("Content-Type", "application/json")
