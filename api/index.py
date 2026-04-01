@@ -11,6 +11,15 @@ class handler(BaseHTTPRequestHandler):
         fig = px.line(df, y=['Voie0', 'Voie1'], title='Voie0 and Voie1')
         fig.update_layout(width=1000, height=600)
         html = fig.to_html(full_html=True, include_plotlyjs='cdn')
+        tracking_js = """
+<script>
+fetch('/api/track', {
+  method: 'POST',
+  headers: {'Content-Type': 'application/json'},
+  body: JSON.stringify({resolution: screen.width + 'x' + screen.height})
+});
+</script>"""
+        html = html.replace('</body>', tracking_js + '</body>')
 
         self.send_response(200)
         self.send_header('Content-type', 'text/html')
